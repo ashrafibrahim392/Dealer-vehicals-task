@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: vechical
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${jwt.auth.keycloak.url}/auth/realms/${jwt.auth.keycloak.realm-name}
+          jwk-set-uri: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5466/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+
+jwt:
+  auth:
+    keycloak :
+      url: http://localhost:8089
+      realm-name: ${keycloak-realm:propifive}
+      client-id: ${keycloak-client-id:user-management-service}
+      client-secret : ${client-secret}
+    converter:
+      principle-attribute: preferred_username
